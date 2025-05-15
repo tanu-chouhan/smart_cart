@@ -16,12 +16,15 @@ class MyApp extends StatelessWidget {
     themeMode: ThemeMode.light,
       darkTheme: ThemeData(brightness: Brightness.dark),
       theme: ThemeData(
+        
           primarySwatch: Colors.purple,
           appBarTheme: AppBarTheme(
               backgroundColor: Color.fromARGB(255, 104, 90, 108),
-              foregroundColor: Colors.white)
-               ),
-               initialRoute: "/home",
+              foregroundColor: Colors.white
+        
+              )
+              ),
+              //  initialRoute: "/home",
       
                    routes: {
                     "/":(context) => LoginPage(),
