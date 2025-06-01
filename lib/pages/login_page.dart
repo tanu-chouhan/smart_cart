@@ -38,7 +38,7 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 children: [
                   Image.asset(
-                    "assets/images/image.png",
+                    "assets/images/login image.png",
                     fit: BoxFit.cover,
                   ),
                   Text("welcome $name",

@@ -11,29 +11,22 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-   
     return MaterialApp(
-    themeMode: ThemeMode.light,
+      themeMode: ThemeMode.light,
       darkTheme: ThemeData(brightness: Brightness.dark),
       theme: ThemeData(
-        
           primarySwatch: Colors.purple,
           appBarTheme: AppBarTheme(
-              backgroundColor: Color.fromARGB(255, 104, 90, 108),
-              foregroundColor: Colors.white
-        
-              )
+              backgroundColor: Colors.deepPurple,
+              foregroundColor: Colors.white)
               ),
-              //  initialRoute: "/home",
-      
-                   routes: {
-                    "/":(context) => LoginPage(),
-                    "/home":(context) => HomePage(),
-                    "/login":(context) => LoginPage()
-                    },
+      //  initialRoute: "/home",
+
+      routes: {
+        "/": (context) => HomePage(),
+        "/home": (context) => HomePage(),
+        "/login": (context) => LoginPage()
+      },
     );
-
   }
-
 }
-
