@@ -1,20 +1,79 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'dart:convert';
+import 'package:flutter_application_1/models/catalog.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  @override
+  void initState() {
+    super.initState();
+    loadData();
+  }
+
+  loadData() async {
+    final catalogJson =
+        await rootBundle.loadString("assets/files/catalog.json");
+    var decodedData = jsonDecode(catalogJson);
+    var productData = decodedData["products"];
+    CatalogModel.items =
+        List.from(productData).map<Item>((item) => Item.fromMap(item)).toList();
+    setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final days = 30;
-    final name = "Tanu";
-    var version = 1.0;
     return Scaffold(
-     drawer: Drawer(),
-      appBar: AppBar(title: Text("catalog app"),),
-       body: Center(
-        child: Container(
-          child: Text(" welcome to my $days of flutter challenge by $name ")),
-           )
+      appBar: AppBar(
+        title: const Text(
+          "Catalog App",
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+      ),
+      body: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: GridView.builder(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2, // 2 columns
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              childAspectRatio: 1, // Adjust this for item size
+            ),
+            itemCount: CatalogModel.items.length,
+            itemBuilder: (context, index) {
+              final item = CatalogModel.items[index];
+              return Card(
+                clipBehavior: Clip.antiAlias,
+                shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(10) ),
+                child: GridTile(
+                  header: Container(
+                    padding:const EdgeInsets.all(12),
+                    decoration: const BoxDecoration(
+                   
+                  ),child: Text(item.name,
+                  style: const TextStyle(
+                    color: Colors.white
+                    ),
+                    ),
+                  
+                ),
+                  footer:Text(
+                    item.price.toString()
+                    ) ,
+                  child: Image.network(
+                    item.image),
+                  ),
+
+                );
+            },
+          )
+          ),
     );
   }
 }

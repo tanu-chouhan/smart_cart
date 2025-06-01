@@ -1,0 +1,92 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Google Pixel 6A",
+      "desc": "Google Pixel 6A with Tensor chip",
+      "price": 31999,
+      "color": "#4285F4",
+      "image": "https://fdn2.gsmarena.com/vv/pics/google/google-pixel-6a-1.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Samsung Galaxy S24",
+      "desc": "Samsung Galaxy S24 with Snapdragon 8 Gen 3",
+      "price": 79999,
+      "color": "#000000",
+      "image": "https://images.samsung.com/in/smartphones/galaxy-s24-ultra/images/galaxy-s24-ultra-highlights-color-carousel-exclusive.jpg?imbypass=true"
+    },
+    {
+      "id": 3,
+      "name": "iPhone 15 Pro Max",
+      "desc": "Apple iPhone 15 Pro Max with A17 Pro chip",
+      "price": 159900,
+      "color": "#1D1D1F",
+      "image": "https://fdn2.gsmarena.com/vv/pics/apple/apple-iphone-15-pro-max-1.jpg"
+    },
+    {
+      "id": 4,
+      "name": "OnePlus 12",
+      "desc": "OnePlus 12 with Snapdragon 8 Gen 3",
+      "price": 64999,
+      "color": "#1BA098",
+      "image": "https://fdn2.gsmarena.com/vv/pics/oneplus/oneplus-12-1.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Nothing Phone (2)",
+      "desc": "Nothing Phone 2 with unique LED design",
+      "price": 44999,
+      "color": "#FFFFFF",
+      "image": "https://www.triveniworld.com/cdn/shop/products/nothing-phone-2-5g-12gb-ram-256gb-white-refurbished-triveni-world-1.png?v=1736285847&width=990"
+    },
+    {
+      "id": 6,
+      "name": "Realme GT 6",
+      "desc": "Realme GT 6 with Snapdragon 8s Gen 3",
+      "price": 42999,
+      "color": "#FFCC00",
+      "image": "https://fdn2.gsmarena.com/vv/pics/realme/realme-gt6-1.jpg"
+    },
+    {
+      "id": 7,
+      "name": "Motorola Edge 50 Pro",
+      "desc": "Motorola Edge 50 Pro with 125W fast charging",
+      "price": 31999,
+      "color": "#3A3A3A",
+      "image": "https://fdn2.gsmarena.com/vv/pics/motorola/motorola-edge50-pro-1.jpg"
+    },
+    {
+      "id": 8,
+      "name": "Xiaomi 14 Ultra",
+      "desc": "Xiaomi 14 Ultra with Leica cameras",
+      "price": 99999,
+      "color": "#222222",
+      "image": "https://fdn2.gsmarena.com/vv/pics/xiaomi/xiaomi-14-ultra-1.jpg"
+    },
+    {
+      "id": 9,
+      "name": "Vivo X100 Pro",
+      "desc": "Vivo X100 Pro with ZEISS optics",
+      "price": 89999,
+      "color": "#007BFF",
+      "image": "https://fdn2.gsmarena.com/vv/pics/vivo/vivo-x100-pro-1.jpg"
+    },
+    {
+      "id": 10,
+      "name": "iQOO 12",
+      "desc": "iQOO 12 with Snapdragon 8 Gen 3",
+      "price": 52999,
+      "color": "#FF0033",
+      "image": "https://m.media-amazon.com/images/I/61SnaL4+EFL._AC_UF1000,1000_QL80_.jpg"
+    },
+    {
+      "id": 11,
+      "name": "Nothing Phone (2a)",
+      "desc": "Nothing Phone 2a with MediaTek Dimensity 7200 Pro",
+      "price": 25999,
+      "color": "#F0F0F0",
+      "image": "https://fdn2.gsmarena.com/vv/pics/nothing/nothing-phone-2a-1.jpg"
+    }
+  ]
+}
