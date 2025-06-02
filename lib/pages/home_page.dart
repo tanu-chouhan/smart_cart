@@ -2,6 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:flutter_application_1/models/catalog.dart';
+import 'package:velocity_x/velocity_x.dart';
+
+import '../widgets/home_widgets/catalog_header.dart';
+import '../widgets/home_widgets/catalog_list.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -30,50 +34,30 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(
-          "Catalog App",
-          style: TextStyle(fontWeight: FontWeight.bold),
+        body: SafeArea(
+      child: Container(
+        padding: Vx.m16,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CatalogHeader(),
+            if (CatalogModel.items != null && CatalogModel.items.isNotEmpty)
+              CatalogList().py16().expand()
+            else
+              Center(
+                child: CircularProgressIndicator().py16(),
+              )
+          ],
         ),
       ),
-      body: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: GridView.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, // 2 columns
-              crossAxisSpacing: 16,
-              mainAxisSpacing: 16,
-              childAspectRatio: 1, // Adjust this for item size
-            ),
-            itemCount: CatalogModel.items.length,
-            itemBuilder: (context, index) {
-              final item = CatalogModel.items[index];
-              return Card(
-                clipBehavior: Clip.antiAlias,
-                shape: RoundedRectangleBorder(borderRadius:BorderRadius.circular(10) ),
-                child: GridTile(
-                  header: Container(
-                    padding:const EdgeInsets.all(12),
-                    decoration: const BoxDecoration(
-                   
-                  ),child: Text(item.name,
-                  style: const TextStyle(
-                    color: Colors.white
-                    ),
-                    ),
-                  
-                ),
-                  footer:Text(
-                    item.price.toString()
-                    ) ,
-                  child: Image.network(
-                    item.image),
-                  ),
-
-                );
-            },
-          )
-          ),
-    );
+    ));
   }
 }
+
+
+
+
+
+
+
+
