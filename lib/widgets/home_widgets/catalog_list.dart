@@ -68,7 +68,8 @@ class CatalogItem extends StatelessWidget {
                           backgroundColor: MaterialStateProperty.all(
                         MyTheme.darkBluishColor,
                       )),
-                      child: "Buy".text.color(Colors.white).make())
+                      child: "Buy".text.color(Colors.white).make()
+                      )
                 ],
               )
             ]
@@ -78,3 +79,4 @@ class CatalogItem extends StatelessWidget {
     )).white.rounded.square(150).make().p16();
   }
 }
+            

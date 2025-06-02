@@ -12,10 +12,10 @@ class HomeDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(backgroundColor: Colors.transparent),
       backgroundColor: MyTheme.creamColor,
       bottomNavigationBar: Container(
-        color:Colors.white,
+        color: Colors.white,
         child: ButtonBar(
           alignment: MainAxisAlignment.spaceBetween,
           buttonPadding: Vx.mOnly(right: 30),
@@ -56,6 +56,12 @@ class HomeDetailPage extends StatelessWidget {
                         .make(),
                     //description
                     catalog.desc.text.textStyle(context.captionStyle).xl.make(),
+                    10.heightBox,
+                    "This smartphone is designed to deliver exceptional performance, stylish looks, and reliable functionality for everyday use. With its powerful processor, ample storage, and vibrant display, it ensures a smooth and enjoyable user experience whether you're browsing, gaming, or multitasking. The high-quality camera system lets you capture stunning photos and videos in any lighting condition. Its long-lasting battery keeps you going all day, while the sleek and lightweight design makes it comfortable to carry and use."
+                        .text
+                        .textStyle(context.captionStyle)
+                        .make()
+                        .p16()
                   ]).py64(),
                 ),
               ))
