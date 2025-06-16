@@ -9,7 +9,7 @@ class CatalogHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        "SmartCart".text.xl5.bold.color(MyTheme.darkBluishColor).make(),
+        "SmartCart".text.xl5.bold.color(context.theme.colorScheme.secondary).make(),
         "Trending products".text.xl2.make(),
       ],
     );

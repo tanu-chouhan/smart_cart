@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/utils/routes.dart';
+import 'package:velocity_x/velocity_x.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -30,7 +31,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Material(
-        color: Colors.white,
+        color: context.canvasColor,
         child: SafeArea(
           child: SingleChildScrollView(
             child: Form(
@@ -91,7 +92,7 @@ class _LoginPageState extends State<LoginPage> {
                     height: 40.0,
                   ),
                   Material(
-                    color: Color.fromARGB(255, 115, 59, 143),
+                    color:context.theme.floatingActionButtonTheme.backgroundColor,
                     borderRadius: BorderRadius.circular(changeButton ? 50 : 8),
                     child: InkWell(
                       onTap: () => moveToHome(context),

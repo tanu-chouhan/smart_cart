@@ -51,7 +51,7 @@ class CatalogItem extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
               //name
-              catalog.name.text.lg.color(MyTheme.darkBluishColor).bold.make(),
+              catalog.name.text.lg.color(context.accentColor).bold.make(),
 
               //description
               catalog.desc.text.textStyle(context.captionStyle).make(),
@@ -66,7 +66,7 @@ class CatalogItem extends StatelessWidget {
                       onPressed: () {},
                       style: ButtonStyle(
                           backgroundColor: MaterialStateProperty.all(
-                        MyTheme.darkBluishColor,
+                        context.theme.floatingActionButtonTheme.backgroundColor
                       )
                       ),
                       child: "Add to cart".text.color(Colors.white).make()
@@ -78,7 +78,7 @@ class CatalogItem extends StatelessWidget {
             )
       ],
     )
-    ).white.rounded.square(150).make().p16();
+    ).color(context.cardColor).rounded.square(150).make().p16();
   }
 }
             

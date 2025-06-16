@@ -40,11 +40,16 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: MyTheme.creamColor,
+      backgroundColor: context.canvasColor,
+
       floatingActionButton: FloatingActionButton(
-        onPressed: ()=>Navigator.pushNamed(context, MyRoutes.CartRoute),
-      child: Icon(CupertinoIcons.cart,color: Colors.white,),
-      backgroundColor: MyTheme.darkBluishColor,
+        onPressed: ()=>Navigator.pushNamed(
+          context, MyRoutes.CartRoute),
+           child: Icon(
+            CupertinoIcons.cart,color: Colors.white,
+            ),
+             backgroundColor: Theme.of(context).floatingActionButtonTheme.backgroundColor,
+             shape: CircleBorder(),
       ),
         body: SafeArea(
       child: Container(
