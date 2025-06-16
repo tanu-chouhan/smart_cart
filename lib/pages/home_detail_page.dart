@@ -27,8 +27,8 @@ class HomeDetailPage extends StatelessWidget {
                         backgroundColor: MaterialStateProperty.all(
                       MyTheme.darkBluishColor,
                     )),
-                    child: "Buy".text.color(Colors.white).make())
-                .wh(100, 50)
+                    child: "Add to cart".text.color(Colors.white).make())
+                .wh(150, 50)
           ],
         ).p32(),
       ),

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:convert';
 import 'package:flutter_application_1/models/catalog.dart';
-import 'package:flutter_application_1/pages/cart_page.dart';
+
 import 'package:flutter_application_1/utils/routes.dart';
 import 'package:flutter_application_1/widgets/themes.dart';
 import 'package:velocity_x/velocity_x.dart';
@@ -32,7 +32,9 @@ class _HomePageState extends State<HomePage> {
     var productData = decodedData["products"];
     CatalogModel.items =
         List.from(productData).map<Item>((item) => Item.fromMap(item)).toList();
-    setState(() {});
+    setState(
+      () {}
+      );
   }
 
   @override
@@ -46,7 +48,7 @@ class _HomePageState extends State<HomePage> {
       ),
         body: SafeArea(
       child: Container(
-        padding: Vx.m16,
+        // padding: Vx.m16,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

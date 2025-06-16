@@ -59,7 +59,7 @@ class CatalogItem extends StatelessWidget {
 
               ButtonBar(
                 alignment: MainAxisAlignment.spaceBetween,
-                buttonPadding: Vx.mOnly(right: 30),
+                // buttonPadding: Vx.mOnly(right: 30),
                 children: [
                   catalog.price.text.bold.xl.make(),
                   ElevatedButton(
@@ -67,16 +67,18 @@ class CatalogItem extends StatelessWidget {
                       style: ButtonStyle(
                           backgroundColor: MaterialStateProperty.all(
                         MyTheme.darkBluishColor,
-                      )),
-                      child: "Buy".text.color(Colors.white).make()
                       )
+                      ),
+                      child: "Add to cart".text.color(Colors.white).make()
+                      ).w(120)
                 ],
               )
             ]
             )
             )
       ],
-    )).white.rounded.square(150).make().p16();
+    )
+    ).white.rounded.square(150).make().p16();
   }
 }
             
