@@ -1,11 +1,13 @@
-
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/models/cart.dart';
 import 'package:flutter_application_1/models/catalog.dart';
 import 'package:flutter_application_1/pages/home_detail_page.dart';
+import 'package:flutter_application_1/widgets/home_widgets/add_to_cart.dart';
 import 'package:velocity_x/velocity_x.dart';
 import 'package:flutter_application_1/widgets/themes.dart';
 
 import 'catalog_image.dart';
+
 class CatalogList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -13,15 +15,12 @@ class CatalogList extends StatelessWidget {
       shrinkWrap: true,
       itemCount: CatalogModel.items.length,
       itemBuilder: (context, index) {
-        final catalog = CatalogModel.getByPosition(index);
+        final catalog = CatalogModel.items[index];
         return InkWell(
           onTap: () => Navigator.push(
-            context, 
-            MaterialPageRoute(
-            builder:(context)=>HomeDetailPage(
-              catalog: catalog)
-              )
-              ),
+              context,
+              MaterialPageRoute(
+                  builder: (context) => HomeDetailPage(catalog: catalog))),
           child: CatalogItem(
             catalog: catalog,
           ),
@@ -30,6 +29,7 @@ class CatalogList extends StatelessWidget {
     );
   }
 }
+
 class CatalogItem extends StatelessWidget {
   final Item catalog;
   const CatalogItem({Key? key, required this.catalog})
@@ -42,9 +42,8 @@ class CatalogItem extends StatelessWidget {
         child: Row(
       children: [
         Hero(
-          tag: Key(catalog.id.toString()),
-          child: CatalogImage(
-            image: catalog.image)),
+            tag: Key(catalog.id.toString()),
+            child: CatalogImage(image: catalog.image)),
         Expanded(
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,23 +61,11 @@ class CatalogItem extends StatelessWidget {
                 // buttonPadding: Vx.mOnly(right: 30),
                 children: [
                   catalog.price.text.bold.xl.make(),
-                  ElevatedButton(
-                      onPressed: () {},
-                      style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all(
-                        context.theme.floatingActionButtonTheme.backgroundColor
-                      )
-                      ),
-                      child: "Add to cart".text.color(Colors.white).make()
-                      ).w(120)
+                  Addtocart(catalog: catalog).w(120)
                 ],
               )
-            ]
-            )
-            )
+            ]))
       ],
-    )
-    ).color(context.cardColor).rounded.square(150).make().p16();
+    )).color(context.cardColor).rounded.square(150).make().p16();
   }
 }
-            
