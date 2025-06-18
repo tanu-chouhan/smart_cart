@@ -16,13 +16,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       themeMode: ThemeMode.system,
+      theme:MyTheme.LightTheme(context),
       darkTheme: MyTheme.DarkTheme(context),
-      theme: ThemeData(
-          primarySwatch: Colors.purple,
-          appBarTheme: AppBarTheme(
-              backgroundColor: Colors.deepPurple,
-              foregroundColor: Colors.white)),
-       initialRoute: MyRoutes.homeRoute,
+      initialRoute: MyRoutes.homeRoute,
 
       routes: {
         "/": (context) => LoginPage(),

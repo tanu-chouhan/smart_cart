@@ -24,8 +24,7 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     loadData();
   }
-
-  loadData() async {
+loadData() async {
     final catalogJson =
         await rootBundle.loadString("assets/files/catalog.json");
     var decodedData = jsonDecode(catalogJson);

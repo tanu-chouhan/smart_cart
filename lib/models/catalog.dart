@@ -1,5 +1,17 @@
+import 'package:flutter/widgets.dart';
+import 'dart:convert';
+
 class CatalogModel {
-  static List<Item> items = [];
+  static List<Item> items=[];
+
+
+  //get item by id
+   static getById(int id) =>
+    items.firstWhere((element) => element.id == id, orElse:null);
+  
+  //get item by position
+ static getByPosition(int pos) => items[pos];
+
 }
 
 class Item {
