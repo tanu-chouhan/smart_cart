@@ -39,6 +39,17 @@ class CartModel {
   }
 }
 
+class RemoveMutation extends VxMutation<MyStore> {
+  final Item item;
+  RemoveMutation(this.item);
+
+  @override
+  perform() {
+    (store as MyStore).cart.remove(item); 
+  }
+}
+
+
 class AddMutation extends VxMutation<MyStore> {
   final Item item;
   AddMutation(this.item);

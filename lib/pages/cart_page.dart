@@ -37,11 +37,16 @@ class CartTotal extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          "\₹${_cart.totalPrice}"
-              .text
-              .xl5
-              .color(context.theme.colorScheme.secondary)
-              .make(),
+          VxBuilder(
+            mutations: {RemoveMutation},
+            builder: (context, _, __) {
+              return "${_cart.totalPrice}"
+                  .text
+                  .xl5
+                  .color(context.theme.colorScheme.secondary)
+                  .make();
+            },
+          ),
           30.widthBox,
           ElevatedButton(
                   onPressed: () {
@@ -62,23 +67,24 @@ class CartTotal extends StatelessWidget {
 class _CartList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-     final CartModel _cart = (VxState.store as MyStore).cart;
-    return _cart.items.isEmpty
-        ? "Nothing to show".text.xl3.makeCentered()
-        : ListView.builder(
-            itemCount: _cart.items?.length,
-            itemBuilder: (context, index) => ListTile(
-                  leading: Icon(Icons.done),
+    return VxBuilder(
+      mutations: {RemoveMutation},
+      builder: (context, _, __) {
+        final CartModel _cart = (VxState.store as MyStore).cart;
+        return _cart.items.isEmpty
+            ? "Nothing to show".text.xl3.makeCentered()
+            : ListView.builder(
+                itemCount: _cart.items.length,
+                itemBuilder: (context, index) => ListTile(
+                  leading: const Icon(Icons.done),
                   trailing: IconButton(
-                    icon: Icon(Icons.remove_circle_outline),
-                    onPressed: () {
-                      _cart.remove(_cart.items[index]);
-                      // setState(() {
-                        
-                      // });
-                    },
+                    icon: const Icon(Icons.remove_circle_outline),
+                    onPressed: () => RemoveMutation(_cart.items[index]),
                   ),
                   title: _cart.items[index].name.text.make(),
-                ));
+                ),
+              );
+      },
+    );
   }
 }
