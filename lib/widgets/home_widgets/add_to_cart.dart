@@ -25,17 +25,27 @@ class Addtocart extends StatelessWidget {
             }
           },
           style: ButtonStyle(
-            backgroundColor: MaterialStateProperty.all(
+            backgroundColor: WidgetStateProperty.all(
               context.theme.floatingActionButtonTheme.backgroundColor,
             ),
-            shape: MaterialStateProperty.all(
+            shape: WidgetStateProperty.all(
               StadiumBorder(),
             ),
+            padding: WidgetStateProperty.all(
+              const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            ),
           ),
-           child: Text(
-        isInCart ? "Added to Cart" : "Add to Cart",
-        style: const TextStyle(color: Colors.white),)
-              
+          child: FittedBox(
+  child: Text(
+    isInCart ? "Added to Cart" : "Add to Cart",
+    style: const TextStyle(
+      color: Colors.white,
+      fontSize: 14,
+      fontWeight: FontWeight.bold,
+    ),
+  ),
+),
+
         );
       },
     );

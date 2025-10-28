@@ -6,7 +6,7 @@ class MyTheme {
     //accent color
    colorScheme: ColorScheme.light(
     primary: darkBluishColor,
-    secondary: darkBluishColor, // ← Tumhara accent color
+    secondary: darkBluishColor, // ← accent color
   ),
       primarySwatch: Colors.deepPurple,
       cardColor: Colors.white,

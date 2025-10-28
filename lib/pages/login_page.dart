@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/utils/routes.dart';
 import 'package:velocity_x/velocity_x.dart';
@@ -43,7 +42,7 @@ class _LoginPageState extends State<LoginPage> {
                     fit: BoxFit.cover,
                   ),
                   Text("welcome $name",
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 34,
                         fontWeight: FontWeight.bold,
                       )),
@@ -97,16 +96,16 @@ class _LoginPageState extends State<LoginPage> {
                     child: InkWell(
                       onTap: () => moveToHome(context),
                       child: AnimatedContainer(
-                        duration: Duration(seconds: 1),
+                        duration: const Duration(seconds: 1),
                         width: changeButton ? 50 : 150,
                         height: 40,
                         alignment: Alignment.center,
                         child: changeButton
-                            ? Icon(
+                            ? const Icon(
                                 Icons.done,
                                 color: Colors.white,
                               )
-                            : Text(
+                            : const Text(
                                 "login",
                                 style: TextStyle(
                                     color: Colors.white,

@@ -6,8 +6,7 @@ class CatalogImage extends StatelessWidget {
   final String image;
 
   const CatalogImage({Key? key, required this.image})
-      : assert(Image != null),
-        super(key: key);
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {

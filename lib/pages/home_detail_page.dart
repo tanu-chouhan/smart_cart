@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/models/catalog.dart';
 import 'package:flutter_application_1/widgets/home_widgets/add_to_cart.dart';
-import 'package:flutter_application_1/widgets/themes.dart';
 import 'package:velocity_x/velocity_x.dart';
-import 'package:flutter_application_1/widgets/home_widgets/add_to_cart.dart';
 
 class HomeDetailPage extends StatelessWidget {
   final Item catalog;
 
-  const HomeDetailPage({super.key, required this.catalog})
-      : assert(catalog != null);
+  const HomeDetailPage({super.key, required this.catalog});
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +21,8 @@ class HomeDetailPage extends StatelessWidget {
           children: [
             "₹${catalog.price}".text.bold.xl4.red800.make(),
             Addtocart(
-              catalog:catalog,
-              ).wh(150, 50)
+              catalog: catalog,
+            ).wh(150, 50)
           ],
         ).p32(),
       ),
